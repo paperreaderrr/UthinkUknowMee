@@ -1,6 +1,6 @@
 :root {
-  --bg: #0f0f12;
-  --bg-alt: #16161b;
+  --bg: #2e2e2e;
+  --bg-alt: #383838;
   --text: #f2f2f2;
   --muted: #a0a0a8;
   --accent: #5b8cff;
@@ -45,6 +45,14 @@ body {
 
 .logo { font-weight: 700; }
 
+.back-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover { color: var(--accent); }
+
 nav a {
   color: var(--text);
   text-decoration: none;
@@ -73,7 +81,43 @@ nav a:hover { color: var(--accent); }
   text-align: center;
 }
 
-.home-center h1 { font-size: 3rem; margin: 0 0 24px; }
+.home-center h1 {
+  font-size: 3rem;
+  margin: 0 0 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.enter-btn {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.enter-btn.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.home-nav {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+.home-nav.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
 
 .home-nav a {
   color: var(--text);
